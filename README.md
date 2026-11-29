@@ -15,19 +15,36 @@
 
 ---
 
-## 一、环境准备与引导安装
+## 一、快速入门：环境准备与引导安装
 
 ### 1. 前置环境
-- **Git**（用于克隆与后续一键更新仓库）
-- **Python 3.10 及以上**（确保终端可执行 `python` 命令）
+- **Git**（用于拉取与后续更新仓库）
+- **Python 3.10 及以上**（确保本机已安装 Python）
 - 支持 `SKILL.md` 的 AI Agent 客户端（如 **Codex**、**Claude Code**、**Antigravity**、**Cursor** 等）
 
 > [!IMPORTANT]
-> **`taoci-email` 与 `taoci-email-summary` 必须并排放置在同一个 `skills` 目录下**。台账模块会自动读取相邻 `taoci-email` 管理的本机路径配置，切勿只复制其中一个或拆散层级。
+> **`taoci-email` 与 `taoci-email-summary` 必须并排放置在同一个 `skills` 目录下**。台账模块会自动读取相邻 `taoci-email` 管理的本机路径配置，切勿只安装其中一个或拆散目录层级。
 
 ![安装部署指南](assets/02-install-guide.png)
 
-### 2. 三步安装步骤
+### 2. 方式一：让 AI 自动帮你安装（推荐，零手动配置）
+
+无需自己查找各客户端的隐藏目录或敲命令行——直接点击下方代码块右上角的复制按钮，**把这段话发给你的 AI Agent 助手**，它会自动完成拉取、装依赖、识别客户端目录与并排部署：
+
+```text
+请帮我从 https://github.com/feng-100M/taoci-email.git 安装套磁 Skills：
+1. 将仓库克隆到本地临时目录，并执行 python -m pip install -r taoci-email-summary/requirements.txt 安装表格依赖；
+2. 自动检测我当前客户端使用的全局 skills 目录（如 ~/.agents/skills、~/.codex/skills 或 ~/.claude/skills），将仓库中的 taoci-email 和 taoci-email-summary 两个文件夹同级并排复制进去；
+3. 核对两个文件夹下的 SKILL.md 已就位后告诉我安装结果，并提醒我开启新对话开始首次配置。
+```
+
+AI 提示安装完成后，**新开一个对话窗口**（或重启客户端）即可直接进入下方「快速上手操作指南」！
+
+---
+
+### 3. 方式二：手动命令行三步安装（备选）
+
+如果你习惯自己在终端操作，按以下三步执行即可：
 
 #### 第一步：克隆仓库并安装表格依赖
 
@@ -64,7 +81,7 @@ python -m pip install -r taoci-email-summary/requirements.txt
   ```bash
   # macOS / Linux
   mkdir -p ~/.codex/skills
-  cp -r taoci-email taoci-email-summary ~/.codex/skills/
+  cp -r taoci-email taoci-email-summary ~/.agents/skills/
   ```
 
 - **Claude Code（`~/.claude/skills`）**
@@ -85,12 +102,8 @@ python -m pip install -r taoci-email-summary/requirements.txt
 #### 第三步：重启客户端或开启新会话
 复制完成后，重启客户端或新建一个聊天窗口，输入套磁相关需求即可自动触发对应 Skill（支持 `$taoci-email` 的客户端也可显式输入 `$taoci-email` 调用）。
 
-### 3. 后续版本更新
-后续如需获取更新，在克隆的仓库目录拉取最新代码并重新复制即可，**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》：
-
-```bash
-git pull
-```
+### 4. 后续版本更新
+后续如需升级版本，同样可以直接对 AI 说：**“请从 `https://github.com/feng-100M/taoci-email.git` 拉取最新版本并更新我本地的 `taoci-email` 和 `taoci-email-summary` 两个 Skill”**，或在原克隆目录执行 `git pull` 后重新复制。更新过程**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》。
 
 ---
 
