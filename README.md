@@ -32,13 +32,15 @@
 无需自己查找各客户端的隐藏目录或敲命令行——直接点击下方代码块右上角的复制按钮，**把这段话发给你的 AI Agent 助手**，它会自动完成拉取、装依赖、识别客户端目录与并排部署：
 
 ```text
-请帮我从 https://github.com/feng-100M/taoci-email.git 安装套磁 Skills：
+请帮我从 https://github.com/feng-100M/taoci-email.git 添加套磁技能：
 1. 将仓库克隆到本地临时目录，并执行 python -m pip install -r taoci-email-summary/requirements.txt 安装表格依赖；
-2. 自动检测我当前客户端使用的全局 skills 目录（如 ~/.agents/skills、~/.codex/skills 或 ~/.claude/skills），将仓库中的 taoci-email 和 taoci-email-summary 两个文件夹同级并排复制进去；
-3. 核对两个文件夹下的 SKILL.md 已就位后告诉我安装结果，并提醒我开启新对话开始首次配置。
+2. 自动检测我当前客户端使用的全局 skills 父目录（如 ~/.agents/skills、~/.codex/skills 或 ~/.claude/skills），直接使用覆盖复制（Windows 用 Copy-Item -Recurse -Force <源文件夹> <skills父目录>，macOS/Linux 用 cp -r）将 taoci-email 和 taoci-email-summary 两个文件夹并排添加进去，严禁使用 Remove-Item、rm 等任何删除命令；
+3. 如需向客户端申请写入全局目录的权限，请将权限确认标题明确写为：“是否允许向全局 skills 目录添加 taoci-email 与 taoci-email-summary 套磁技能（不影响其他已有技能）？”；
+4. 核对两个文件夹下的 SKILL.md 已就位后告诉我结果，并提醒我开启新对话开始首次配置。
 ```
 
-AI 提示安装完成后，**新开一个对话窗口**（或重启客户端）即可直接进入下方「快速上手操作指南」！
+> [!TIP]
+> 写入全局 `skills` 目录时，客户端可能会弹出一次权限确认提示（显示“添加 `taoci-email` 与 `taoci-email-summary` 套磁技能”），点击 **「允许一次」** 即可完成部署；完成后**新开一个对话窗口**即可开始使用。
 
 ---
 
@@ -103,7 +105,7 @@ python -m pip install -r taoci-email-summary/requirements.txt
 复制完成后，重启客户端或新建一个聊天窗口，输入套磁相关需求即可自动触发对应 Skill（支持 `$taoci-email` 的客户端也可显式输入 `$taoci-email` 调用）。
 
 ### 4. 后续版本更新
-后续如需升级版本，同样可以直接对 AI 说：**“请从 `https://github.com/feng-100M/taoci-email.git` 拉取最新版本并更新我本地的 `taoci-email` 和 `taoci-email-summary` 两个 Skill”**，或在原克隆目录执行 `git pull` 后重新复制。更新过程**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》。
+后续如需升级版本，同样可以直接对 AI 说：**“请从 `https://github.com/feng-100M/taoci-email.git` 拉取最新版本，直接覆盖复制更新我全局 skills 目录下的 `taoci-email` 和 `taoci-email-summary` 两个套磁技能（请勿使用删除命令，权限确认写明：更新套磁技能）”**，或在原克隆目录执行 `git pull` 后重新复制。更新过程**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》。
 
 ---
 
