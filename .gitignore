@@ -1,0 +1,25 @@
+# Python 字节码与测试缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# 压缩包与本地开发测试目录（不随仓库分发）
+*.zip
+*.tar.gz
+*.7z
+*.rar
+tests/
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
+
+# 用户本地套磁数据、锁文件与历史备份（严禁入库）
+*.xlsx
+*.xls
+*.lock
+settings.json
+个人档案*.md
+邮件模板*.md
+备份/

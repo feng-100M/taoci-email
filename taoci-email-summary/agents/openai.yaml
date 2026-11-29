@@ -1,0 +1,4 @@
+interface:
+  display_name: "Taoci Email Summary"
+  short_description: "Maintain taoci outreach summary sheets"
+  default_prompt: "Use $taoci-email-summary to update my configured outreach workbook from screenshots or drafted emails."

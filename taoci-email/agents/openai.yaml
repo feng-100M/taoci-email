@@ -1,0 +1,4 @@
+interface:
+  display_name: "Taoci Email"
+  short_description: "Draft and review supervisor outreach emails"
+  default_prompt: "Use $taoci-email to draft a fact-checked supervisor outreach email or recommend suitable advisors."
