@@ -191,7 +191,8 @@ def record_item(book, sheet, *, kind, contact="", school="", department="", name
         raise ValueError("previously_counted 需要布尔值")
     key = time_key(sent_at, subject)
     if kind == "sent" and not (event_id or key):
-        raise ValueError("已发送记录需要稳定的邮件标识，或发送时间与主题。")
+        label = subject.strip() or source.strip() or "outreach"
+        event_id = f"manual:{datetime.now().strftime('%Y-%m-%d')}:{label}"
     row, prior_subjects = upsert(sheet, school=school, department=department, name=name, contact=contact,
                                  direction=direction, subject=subject, note=note)
     events = ensure_sheet(book, EVENT_SHEET, EVENT_HEADERS)
@@ -206,8 +207,15 @@ def record_item(book, sheet, *, kind, contact="", school="", department="", name
         # Message-IDs remain distinct even at the same second with the same subject.
         distinct_mail_ids = event_id.startswith("<") and any(i.startswith("<") for i in ids)
         same_time = key and entry[3].value == key and not distinct_mail_ids
+        same_unlinked_manual = (
+            kind == "sent"
+            and event_id.startswith("<")
+            and any(i.startswith("manual:") for i in ids)
+            and not any(i.startswith("<") for i in ids)
+            and (entry[4].value or "").strip() == subject.strip()
+        )
         same_note = kind != "sent" and (entry[4].value or "") == subject and (entry[5].value or "") == source
-        if same_id or same_time or same_note:
+        if same_id or same_time or same_note or same_unlinked_manual:
             add_lines(entry[2], event_id)
             if key and not entry[3].value:
                 entry[3].value = key
