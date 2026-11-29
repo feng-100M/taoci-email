@@ -23,30 +23,32 @@
 - 支持 `SKILL.md` 的 AI Agent 客户端（如 **Codex**、**Claude Code**、**Antigravity**、**Cursor** 等）
 
 > [!IMPORTANT]
-> **`taoci-email` 与 `taoci-email-summary` 必须并排放置在同一个 `skills` 目录下**。台账模块会自动读取相邻 `taoci-email` 管理的本机路径配置，切勿只安装其中一个或拆散目录层级。
+> - **同级并排要求**：`taoci-email` 与 `taoci-email-summary` 必须并排放置在同一个 `skills` 目录下（台账模块会复用相邻 `taoci-email` 的本机配置）。
+> - **C 盘与现有文件绝对安全红线**：安装与更新过程**仅允许向全局 `skills` 目录下的 `taoci-email` 和 `taoci-email-summary` 两个专属子文件夹写入文件**，严禁执行任何删除命令（`Remove-Item`、`rm`、`del` 等），严禁触碰、删除或改动 C 盘及 `skills` 目录下的任何其他已有技能与无关文件！
 
 ![安装部署指南](assets/02-install-guide.png)
 
 ### 2. 方式一：让 AI 自动帮你安装（推荐，零手动配置）
 
-无需自己查找各客户端的隐藏目录或敲命令行——直接点击下方代码块右上角的复制按钮，**把这段话发给你的 AI Agent 助手**，它会自动完成拉取、装依赖、识别客户端目录与并排部署：
+无需自己查找各客户端的隐藏目录或敲命令行——直接点击下方代码块右上角的复制按钮，**把这段话发给你的 AI Agent 助手**，它会在严格保护本机现有文件的前提下自动完成部署：
 
 ```text
-请帮我从 https://github.com/feng-100M/taoci-email.git 添加套磁技能：
-1. 将仓库克隆到本地临时目录，并执行 python -m pip install -r taoci-email-summary/requirements.txt 安装表格依赖；
-2. 自动检测我当前客户端使用的全局 skills 父目录（如 ~/.agents/skills、~/.codex/skills 或 ~/.claude/skills），直接使用覆盖复制（Windows 用 Copy-Item -Recurse -Force <源文件夹> <skills父目录>，macOS/Linux 用 cp -r）将 taoci-email 和 taoci-email-summary 两个文件夹并排添加进去，严禁使用 Remove-Item、rm 等任何删除命令；
-3. 如需向客户端申请写入全局目录的权限，请将权限确认标题明确写为：“是否允许向全局 skills 目录添加 taoci-email 与 taoci-email-summary 套磁技能（不影响其他已有技能）？”；
-4. 核对两个文件夹下的 SKILL.md 已就位后告诉我结果，并提醒我开启新对话开始首次配置。
+请帮我从 https://github.com/feng-100M/taoci-email.git 添加套磁技能，并严格遵守以下文件安全红线：
+1. 【安全红线】全程严禁在 C 盘或任何目录执行 Remove-Item、rm、del、rmdir 等任何删除命令，严禁触碰、修改或移动除本次两个目标技能文件夹以外的任何已有技能或无关文件！
+2. 将仓库克隆到系统临时目录下的新建子文件夹，并执行 python -m pip install -r taoci-email-summary/requirements.txt 安装表格依赖；
+3. 检测当前客户端使用的全局 skills 目录（如 ~/.agents/skills、~/.codex/skills 或 ~/.claude/skills），仅新建/定位该目录下的 taoci-email 和 taoci-email-summary 两个子文件夹，并将仓库内对应文件夹的内容直接复制进这两个子文件夹中（Windows 使用 Copy-Item -Path "<源>\taoci-email\*" -Destination "<skills目录>\taoci-email" -Recurse -Force，macOS/Linux 使用 cp -rf）；
+4. 如需向客户端申请写入全局 skills 目录的权限，请将权限确认标题明确写为：“向全局 skills 目录添加 taoci-email 与 taoci-email-summary 套磁技能（仅写入这两个文件夹，绝不删除或改动任何其他文件）”；
+5. 核对两个子文件夹下的 SKILL.md 已就位后告诉我结果，并提醒我开启新对话开始首次配置（不要运行任何删除临时目录的命令，交由系统自动回收）。
 ```
 
 > [!TIP]
-> 写入全局 `skills` 目录时，客户端可能会弹出一次权限确认提示（显示“添加 `taoci-email` 与 `taoci-email-summary` 套磁技能”），点击 **「允许一次」** 即可完成部署；完成后**新开一个对话窗口**即可开始使用。
+> 写入 C 盘用户主目录下的全局 `skills` 文件夹时，客户端会弹出一次权限确认提示（显示“添加 `taoci-email` 与 `taoci-email-summary` 套磁技能”），确认命令中无删除操作后点击 **「允许一次」** 即可；完成后**新开一个对话窗口**即可开始使用。
 
 ---
 
 ### 3. 方式二：手动命令行三步安装（备选）
 
-如果你习惯自己在终端操作，按以下三步执行即可：
+如果你习惯自己在终端操作，以下命令仅创建并写入 `taoci-email` 和 `taoci-email-summary` 两个子目录，不会影响任何其他已有文件：
 
 #### 第一步：克隆仓库并安装表格依赖
 
@@ -56,47 +58,53 @@ cd taoci-email
 python -m pip install -r taoci-email-summary/requirements.txt
 ```
 
-#### 第二步：将两个 Skill 复制到对应客户端的 `skills` 目录
+#### 第二步：将两个 Skill 写入对应客户端的专属子目录
 
 根据你日常使用的 AI 客户端，选择下方对应命令执行（**Windows PowerShell** 与 **macOS / Linux** 任选其一）：
 
 - **通用 `.agents` 目录（Antigravity / Cursor 等支持 `.agents/skills` 的客户端）**
   ```powershell
-  # Windows PowerShell
+  # Windows PowerShell（仅写入两个目标子文件夹，零删除操作）
   $dst = "$HOME\.agents\skills"
-  New-Item -ItemType Directory -Force $dst | Out-Null
-  Copy-Item -Recurse -Force taoci-email, taoci-email-summary $dst
+  New-Item -ItemType Directory -Force "$dst\taoci-email", "$dst\taoci-email-summary" | Out-Null
+  Copy-Item -Path "taoci-email\*" -Destination "$dst\taoci-email" -Recurse -Force
+  Copy-Item -Path "taoci-email-summary\*" -Destination "$dst\taoci-email-summary" -Recurse -Force
   ```
   ```bash
   # macOS / Linux
-  mkdir -p ~/.agents/skills
-  cp -r taoci-email taoci-email-summary ~/.agents/skills/
+  mkdir -p ~/.agents/skills/taoci-email ~/.agents/skills/taoci-email-summary
+  cp -rf taoci-email/. ~/.agents/skills/taoci-email/
+  cp -rf taoci-email-summary/. ~/.agents/skills/taoci-email-summary/
   ```
 
 - **Codex（`~/.codex/skills`）**
   ```powershell
-  # Windows PowerShell
+  # Windows PowerShell（仅写入两个目标子文件夹，零删除操作）
   $dst = "$HOME\.codex\skills"
-  New-Item -ItemType Directory -Force $dst | Out-Null
-  Copy-Item -Recurse -Force taoci-email, taoci-email-summary $dst
+  New-Item -ItemType Directory -Force "$dst\taoci-email", "$dst\taoci-email-summary" | Out-Null
+  Copy-Item -Path "taoci-email\*" -Destination "$dst\taoci-email" -Recurse -Force
+  Copy-Item -Path "taoci-email-summary\*" -Destination "$dst\taoci-email-summary" -Recurse -Force
   ```
   ```bash
   # macOS / Linux
-  mkdir -p ~/.codex/skills
-  cp -r taoci-email taoci-email-summary ~/.agents/skills/
+  mkdir -p ~/.codex/skills/taoci-email ~/.codex/skills/taoci-email-summary
+  cp -rf taoci-email/. ~/.codex/skills/taoci-email/
+  cp -rf taoci-email-summary/. ~/.codex/skills/taoci-email-summary/
   ```
 
 - **Claude Code（`~/.claude/skills`）**
   ```powershell
-  # Windows PowerShell
+  # Windows PowerShell（仅写入两个目标子文件夹，零删除操作）
   $dst = "$HOME\.claude\skills"
-  New-Item -ItemType Directory -Force $dst | Out-Null
-  Copy-Item -Recurse -Force taoci-email, taoci-email-summary $dst
+  New-Item -ItemType Directory -Force "$dst\taoci-email", "$dst\taoci-email-summary" | Out-Null
+  Copy-Item -Path "taoci-email\*" -Destination "$dst\taoci-email" -Recurse -Force
+  Copy-Item -Path "taoci-email-summary\*" -Destination "$dst\taoci-email-summary" -Recurse -Force
   ```
   ```bash
   # macOS / Linux
-  mkdir -p ~/.claude/skills
-  cp -r taoci-email taoci-email-summary ~/.claude/skills/
+  mkdir -p ~/.claude/skills/taoci-email ~/.claude/skills/taoci-email-summary
+  cp -rf taoci-email/. ~/.claude/skills/taoci-email/
+  cp -rf taoci-email-summary/. ~/.claude/skills/taoci-email-summary/
   ```
 
 > 也可以使用 Skills CLI 安装：`npx skills add https://github.com/feng-100M/taoci-email`（安装后仍建议执行一次 `python -m pip install openpyxl>=3.0.10 filelock>=3.9` 以启用本地 Excel 台账写入功能）。
@@ -105,7 +113,7 @@ python -m pip install -r taoci-email-summary/requirements.txt
 复制完成后，重启客户端或新建一个聊天窗口，输入套磁相关需求即可自动触发对应 Skill（支持 `$taoci-email` 的客户端也可显式输入 `$taoci-email` 调用）。
 
 ### 4. 后续版本更新
-后续如需升级版本，同样可以直接对 AI 说：**“请从 `https://github.com/feng-100M/taoci-email.git` 拉取最新版本，直接覆盖复制更新我全局 skills 目录下的 `taoci-email` 和 `taoci-email-summary` 两个套磁技能（请勿使用删除命令，权限确认写明：更新套磁技能）”**，或在原克隆目录执行 `git pull` 后重新复制。更新过程**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》。
+后续如需升级版本，同样可以直接对 AI 说：**“请从 `https://github.com/feng-100M/taoci-email.git` 拉取最新版本，仅将仓库内两个技能的内容覆盖复制进全局 skills 目录下的 `taoci-email` 和 `taoci-email-summary` 子文件夹（严禁执行任何删除命令，严禁触碰或改动其他任何已有技能与无关文件；权限确认写明：更新套磁技能）”**，或在原克隆目录执行 `git pull` 后重新运行上方复制命令。更新过程**不会覆盖或影响**你存放在个人资料目录中的《个人档案.md》与《套磁邮件汇总.xlsx》。
 
 ---
 
